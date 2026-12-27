@@ -306,6 +306,7 @@ aside nav [aria-current=true]{background:var(--dark)}.b.go,.chip.lead{background
 01-31||Projeter les vidéos|La production ou la démonstration de l'atelier
 01-31||Noter le nombre de participants|
 </script>
+<script src="../admin.js"></script>
 <script>/* Liaison avec la feuille Google, sans compte. La clé administrateur reste sur l'appareil. */
 const X="https://script.google.com/macros/s/AKfycbzEkhRsJsvBcj_tQtQCGmIhMChVnF4ky7Ukv1HTkSMXJp47N3-j0h1euLHakoPCDwfKIQ/exec",C='cle-admin';
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
@@ -313,9 +314,6 @@ const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStora
 const poste=o=>fetch(X,{credentials:'omit',method:'POST',body:JSON.stringify(o)}).then(r=>r.json()).then(j=>{if(j.erreur)throw Error(j.erreur);return j.r});
 const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>poste({f:n,a,k:mem(C)||undefined}).then(ok,ko);return{withSuccessHandler:x=>run(x,ko),withFailureHandler:x=>run(ok,x),lire:f('lire'),ecrire:f('ecrire')}};
 if(!/^(localhost|127\.)/.test(location.hostname)||/vrai/.test(location.search))window.google={script:{run:run()}};
-const cleAdmin=async()=>{const t=prompt('Colle ici ton lien administrateur secret :');if(!t)return;const k=(/[0-9a-f]{32}/.exec(t)||[])[0];
-if(!k)return alert("Ce n'est pas un lien administrateur. Copie tout le lien, puis recommence.");
-try{const r=await poste({f:'lire',k});if(!r.admin)return alert("Ce lien n'est pas reconnu.");mem(C,k);alert("C'est bon, tu es administrateur sur cet appareil.");location.reload()}catch{alert('La connexion est difficile. Recommence.')}};
 </script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -389,7 +387,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(D.sf){const f=['e1','e2','e3'].map(val);if(!f[0]&&!f[1])return say('Écris au moins le prénom ou le nom.');const l=FO(team).slice();l[+D.sf]=f;return save({[fk(team)]:l})}
  if(D.df){if(b.textContent=='Supprimer'){b.textContent='Toucher encore pour supprimer';return}return save({[fk(team)]:FO(team).filter((_,i)=>i!=D.df)})}
  if(D.sm)return val('e1')&&save({['m/'+D.sm]:val('e1')});
- if(D.adm)return cleAdmin();
+ if(D.adm)return accesAdmin();
  if(D.wa){const g=G().find(x=>x.id==team),x=`*${g.n}*\n${g.m.map(nom).join(', ')}\n\n`+T().filter(t=>t.g==team).map(t=>`${t.done?'✅':'⬜'} ${t.t}${t.d?` (${appel(t)&&!t.done?'deadline ':''}${fr(t)})`:''}`).join('\n');try{await navigator.clipboard.writeText(x)}catch{const a=document.createElement('textarea');a.value=x;document.body.append(a);a.select();document.execCommand('copy');a.remove()}return say('Copié. Colle la liste dans WhatsApp.')}
  if(!admin)return;
  if(D.sx)return val('e1')&&save({['x/'+D.sx]:{...S['x/'+D.sx],t:val('e1'),d:val('e2'),h:val('e3'),dl:$('e4').checked}});
