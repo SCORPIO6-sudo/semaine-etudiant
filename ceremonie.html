@@ -6,7 +6,7 @@
 <script src="admin.js"></script>
 <script>(()=>{const X="https://script.google.com/macros/s/AKfycbzEkhRsJsvBcj_tQtQCGmIhMChVnF4ky7Ukv1HTkSMXJp47N3-j0h1euLHakoPCDwfKIQ/exec",K='page-ceremonie',o={credentials:'omit'};
 const C='cle-admin',h0=/^#cle=([0-9a-f]{32})$/.exec(location.hash);
-const js=r=>r.json().then(j=>{if(j.erreur)throw Error(j.erreur);return j.r});
+const js=r=>r.json().then(j=>{if(j.erreur){refus(j.erreur);throw Error(j.erreur)}return j.r});
 // Même forme que google.script.run, sans compte Google.
 const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>fetch(X,{...o,method:'POST',body:JSON.stringify({f:n,a,k:st(C)||undefined})}).then(js).then(ok,ko);return{withSuccessHandler:h=>run(h,ko),withFailureHandler:h=>run(ok,h),lire:f('lire'),ecrire:f('ecrire')}};
 window.google={script:{run:run()}};

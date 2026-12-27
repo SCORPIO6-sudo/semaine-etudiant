@@ -9,3 +9,5 @@ if(!k){try{k=await ouvreCoffre(t.toUpperCase().replace(/[^A-Z0-9]/g,''))}catch{r
 try{const r=await fetch('https://script.google.com/macros/s/AKfycbzEkhRsJsvBcj_tQtQCGmIhMChVnF4ky7Ukv1HTkSMXJp47N3-j0h1euLHakoPCDwfKIQ/exec',{credentials:'omit',method:'POST',body:JSON.stringify({f:'lire',k})}).then(r=>r.json());
 if(r.erreur)throw 0;if(!r.r.admin)return alert('Cet accès a été coupé. Demande le nouveau code.');
 localStorage.setItem('cle-admin',k);alert("C'est bon, tu es administrateur sur cet appareil.");location.reload()}catch{alert('La connexion est difficile. Recommence.')}}
+// Google refuse d'écrire (espace plein, accès retiré) : le dire, au lieu d'accuser la connexion.
+function refus(m){if(!/^Réservé|^Demande refusée/.test(m))setTimeout(()=>alert("Non enregistré. Ce n'est pas ta connexion : l'espace Google de l'application est plein ou bloqué. Préviens Ndeye Bineta."),50)}
