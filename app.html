@@ -14,4 +14,6 @@ const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 if(h0){st(C,h0[1]);history.replaceState(null,'',location.pathname)}
 const charge=()=>fetch(X+'?api=page',o).then(js).then(h=>{st(K,h);return h});
 const montre=h=>{document.open();document.write(h);document.close()};
-const go=()=>{const c=st(K);if(c){charge().catch(()=>{});montre(c);return}const m=document.getElementById('m'),b=document.getElementById('b');b.hidden=true;m.textContent="Ouverture de l'application…";charge().then(montre,()=>{m.textContent='La connexion est difficile.';b.hidden=false;b.onclick=go})};go()})()</script></body></html>
+const go=()=>{const c=st(K);if(c){charge().catch(()=>{});montre(c);return}const m=document.getElementById('m'),b=document.getElementById('b');b.hidden=true;m.textContent="Ouverture de l'application…";charge().then(montre,()=>{m.textContent='La connexion est difficile.';b.hidden=false;b.onclick=go})};
+// Attendre la fin du chargement : avant, document.open() est ignoré et la page s'ajoute sous l'écran d'attente.
+addEventListener('load',()=>setTimeout(go))})()</script></body></html>
