@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#55281d">
+<title>Cérémonie d'ouverture et soirée de lancement</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-512.png"><link rel="apple-touch-icon" href="icone-512.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;font:600 17px system-ui,sans-serif;color:#55281d;text-align:center;padding:20px}img{width:150px}button{border:0;border-radius:30px;background:#55281d;color:#fff;font:700 17px system-ui;min-height:54px;padding:0 30px}[hidden]{display:none}</style></head>
+<body><img src="icone-512.png" alt="Semaine de l'étudiant"><p id="m" role="status">Ouverture de l'application…</p><button id="b" hidden>Réessayer</button>
+<script>(()=>{const X="https://script.google.com/macros/s/AKfycbzEkhRsJsvBcj_tQtQCGmIhMChVnF4ky7Ukv1HTkSMXJp47N3-j0h1euLHakoPCDwfKIQ/exec",K='page-ceremonie',o={credentials:'omit'};
+const js=r=>r.json().then(j=>{if(j.erreur)throw Error(j.erreur);return j.r});
+// Même forme que google.script.run, sans compte Google.
+const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>fetch(X,{...o,method:'POST',body:JSON.stringify({f:n,a})}).then(js).then(ok,ko);return{withSuccessHandler:h=>run(h,ko),withFailureHandler:h=>run(ok,h),lire:f('lire'),ecrire:f('ecrire')}};
+window.google={script:{run:run()}};
+const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const charge=()=>fetch(X+'?api=page',o).then(js).then(h=>{st(K,h);return h});
+const montre=h=>{document.open();document.write(h);document.close()};
+const go=()=>{const c=st(K);if(c){charge().catch(()=>{});montre(c);return}const m=document.getElementById('m'),b=document.getElementById('b');b.hidden=true;m.textContent="Ouverture de l'application…";charge().then(montre,()=>{m.textContent='La connexion est difficile.';b.hidden=false;b.onclick=go})};go()})()</script></body></html>
