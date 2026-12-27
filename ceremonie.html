@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#55281d">
+<title>Cérémonie d'ouverture et soirée de lancement</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-512.png"><link rel="apple-touch-icon" href="icone-512.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;font:600 17px system-ui,sans-serif;color:#55281d;text-align:center;padding:20px}img{width:150px}button{border:0;border-radius:30px;background:#55281d;color:#fff;font:700 17px system-ui;min-height:54px;padding:0 30px}[hidden]{display:none}</style></head>
+<body><img src="icone-512.png" alt="Semaine de l'étudiant"><p id="m" role="status">Ouverture de l'application…</p><button id="b" hidden>Réessayer</button>
+<script>(()=>{const X="https://script.google.com/macros/s/AKfycbzEkhRsJsvBcj_tQtQCGmIhMChVnF4ky7Ukv1HTkSMXJp47N3-j0h1euLHakoPCDwfKIQ/exec",K='page-ceremonie',o={credentials:'omit'};
+const C='cle-admin',h0=/^#cle=([0-9a-f]{32})$/.exec(location.hash);
+const js=r=>r.json().then(j=>{if(j.erreur)throw Error(j.erreur);return j.r});
+// Même forme que google.script.run, sans compte Google.
+const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>fetch(X,{...o,method:'POST',body:JSON.stringify({f:n,a,k:st(C)||undefined})}).then(js).then(ok,ko);return{withSuccessHandler:h=>run(h,ko),withFailureHandler:h=>run(ok,h),lire:f('lire'),ecrire:f('ecrire')}};
+window.google={script:{run:run()}};
+const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+// Lien administrateur : la clé est gardée sur l'appareil et retirée de l'adresse.
+if(h0){st(C,h0[1]);history.replaceState(null,'',location.pathname)}
+const charge=()=>fetch(X+'?api=page',o).then(js).then(h=>{st(K,h);return h});
+// Bouton administrateur : on colle son lien personnel, vérifié avant d'être gardé.
+const admin=async e=>{if(!e.target.closest?.('[data-adm]'))return;e.stopImmediatePropagation();
+const t=prompt("Colle ici ton lien administrateur secret :");if(!t)return;const k=(/[0-9a-f]{32}/.exec(t)||[])[0];
+if(!k)return alert("Ce n'est pas un lien administrateur. Copie tout le lien, puis recommence.");
+try{const r=await fetch(X,{...o,method:'POST',body:JSON.stringify({f:'lire',k})}).then(js);if(!r.admin)return alert("Ce lien n'est pas reconnu.");st(C,k);alert("C'est bon, tu es administrateur sur cet appareil.");location.reload()}catch{alert('La connexion est difficile. Recommence.')}};
+// Retour au choix cérémonie / formation, ajouté ici pour ne pas modifier la page gardée dans la feuille Google.
+const CSS='<style>.chg{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:inherit;text-underline-offset:4px}#entree .chg{justify-content:center;max-width:440px;min-height:36px}.stick .chg{margin-left:4px}</style>',L='<a class="chg" href="app.html">Changer d\'équipe</a>';
+const montre=h=>{h=h.replace('</head>',()=>CSS+'</head>').replace(/(<button id="entrer">[^<]*<\/button>)/,(m)=>m+L).replace('<nav id="nav">',()=>L+'<nav id="nav">');document.open();document.write(h);document.close();document.addEventListener('click',admin,true)};
+const go=()=>{const c=st(K);if(c){charge().catch(()=>{});montre(c);return}const m=document.getElementById('m'),b=document.getElementById('b');b.hidden=true;m.textContent="Ouverture de l'application…";charge().then(montre,()=>{m.textContent='La connexion est difficile.';b.hidden=false;b.onclick=go})};
+// Attendre la fin du chargement : avant, document.open() est ignoré et la page s'ajoute sous l'écran d'attente.
+addEventListener('load',()=>setTimeout(go))})()</script></body></html>

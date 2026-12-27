@@ -1,24 +1,32 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#55281d">
-<title>Cérémonie d'ouverture et soirée de lancement</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-512.png"><link rel="apple-touch-icon" href="icone-512.png">
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;font:600 17px system-ui,sans-serif;color:#55281d;text-align:center;padding:20px}img{width:150px}button{border:0;border-radius:30px;background:#55281d;color:#fff;font:700 17px system-ui;min-height:54px;padding:0 30px}[hidden]{display:none}</style></head>
-<body><img src="icone-512.png" alt="Semaine de l'étudiant"><p id="m" role="status">Ouverture de l'application…</p><button id="b" hidden>Réessayer</button>
-<script>(()=>{const X="https://script.google.com/macros/s/AKfycbzEkhRsJsvBcj_tQtQCGmIhMChVnF4ky7Ukv1HTkSMXJp47N3-j0h1euLHakoPCDwfKIQ/exec",K='page-ceremonie',o={credentials:'omit'};
-const C='cle-admin',h0=/^#cle=([0-9a-f]{32})$/.exec(location.hash);
-const js=r=>r.json().then(j=>{if(j.erreur)throw Error(j.erreur);return j.r});
-// Même forme que google.script.run, sans compte Google.
-const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>fetch(X,{...o,method:'POST',body:JSON.stringify({f:n,a,k:st(C)||undefined})}).then(js).then(ok,ko);return{withSuccessHandler:h=>run(h,ko),withFailureHandler:h=>run(ok,h),lire:f('lire'),ecrire:f('ecrire')}};
-window.google={script:{run:run()}};
-const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
-// Lien administrateur : la clé est gardée sur l'appareil et retirée de l'adresse.
-if(h0){st(C,h0[1]);history.replaceState(null,'',location.pathname)}
-const charge=()=>fetch(X+'?api=page',o).then(js).then(h=>{st(K,h);return h});
-// Bouton administrateur : on colle son lien personnel, vérifié avant d'être gardé.
-const admin=async e=>{if(!e.target.closest?.('[data-adm]'))return;e.stopImmediatePropagation();
-const t=prompt("Colle ici ton lien administrateur secret :");if(!t)return;const k=(/[0-9a-f]{32}/.exec(t)||[])[0];
-if(!k)return alert("Ce n'est pas un lien administrateur. Copie tout le lien, puis recommence.");
-try{const r=await fetch(X,{...o,method:'POST',body:JSON.stringify({f:'lire',k})}).then(js);if(!r.admin)return alert("Ce lien n'est pas reconnu.");st(C,k);alert("C'est bon, tu es administrateur sur cet appareil.");location.reload()}catch{alert('La connexion est difficile. Recommence.')}};
-const montre=h=>{document.open();document.write(h);document.close();document.addEventListener('click',admin,true)};
-const go=()=>{const c=st(K);if(c){charge().catch(()=>{});montre(c);return}const m=document.getElementById('m'),b=document.getElementById('b');b.hidden=true;m.textContent="Ouverture de l'application…";charge().then(montre,()=>{m.textContent='La connexion est difficile.';b.hidden=false;b.onclick=go})};
-// Attendre la fin du chargement : avant, document.open() est ignoré et la page s'ajoute sous l'écran d'attente.
-addEventListener('load',()=>setTimeout(go))})()</script></body></html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Semaine de l'étudiant 2027</title><meta name="description" content="UAM. Cérémonie, soirée et formation : choisis ton équipe.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#55281d">
+<meta property="og:title" content="Semaine de l'étudiant 2027"><meta property="og:description" content="Cérémonie, soirée et formation : touche ici et choisis ton équipe."><meta property="og:type" content="website"><meta property="og:url" content="https://scorpio6-sudo.github.io/semaine-etudiant/"><meta property="og:image" content="https://scorpio6-sudo.github.io/semaine-etudiant/apercu-semaine.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-512.png"><link rel="apple-touch-icon" href="icone-512.png"><meta name="apple-mobile-web-app-title" content="Semaine UAM">
+<script>/* Lien administrateur : la clé est gardée sur l'appareil et retirée de l'adresse. */{const m=/^#cle=([0-9a-f]{32})$/.exec(location.hash);if(m){try{localStorage.setItem('cle-admin',m[1])}catch{}history.replaceState(null,'',location.pathname)}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;color:#55281d;background:#fff;font:500 16px/1.45 Montserrat,system-ui,sans-serif;display:grid;align-content:center;justify-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:980px;display:grid;gap:18px}header{display:flex;gap:16px;align-items:center}header img{width:92px;height:auto}h1{margin:0;font-weight:800;font-size:clamp(24px,4.4vw,42px);line-height:1.08}h1 span{color:#0777a5}
+.q{font-weight:700;font-size:18px;margin:0}.eq{display:grid;gap:14px}
+.eq a{position:relative;display:grid;align-content:end;min-height:min(31svh,250px);border-radius:26px;overflow:hidden;color:#fff;text-decoration:none;background:#55281d;isolation:isolate}.eq a:first-child{border-top-left-radius:74px}.eq a:last-child{border-bottom-right-radius:74px}
+.eq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .3s}.eq a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#3a180e00 18%,#3a180ee8 74%)}.eq a:hover img{transform:scale(1.03)}
+.eq div{padding:18px 20px}.eq b{display:block;font-weight:800;font-size:23px;line-height:1.12}.eq span{display:block;margin-top:4px}
+:focus-visible{outline:3px solid #0ca7e0;outline-offset:3px}
+#outils{display:grid;gap:10px}.b{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:30px;border:2px solid #55281d;background:#fff;color:#55281d;font:700 16px Montserrat,system-ui,sans-serif;padding:8px 20px;cursor:pointer}
+section{border-top:2px solid #a3543d;margin-top:4px;padding-top:14px}h2{font-size:18px;margin:0 0 8px}ol{margin:0;padding-left:22px}li{margin:5px 0}[hidden]{display:none!important}
+@media(min-width:720px){.eq{grid-template-columns:1fr 1fr;gap:20px}.eq a{min-height:380px}.eq b{font-size:29px}header img{width:124px}#outils{grid-template-columns:1fr 1fr}#aide{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.eq img{transition:none}}</style></head>
+<body><main><header><img src="formation/logo.png" width="518" height="480" alt="Logo de la Semaine de l'étudiant"><h1>Semaine<br>de l'étudiant <span>2027</span></h1></header>
+<p class="q">Choisis ton équipe</p>
+<div class="eq"><a href="ceremonie.html"><img src="ceremonie.jpg" alt=""><div><b>Cérémonie d'ouverture<br>et soirée de lancement</b><span>Vendredi 29 janvier, 15 h</span></div></a><a href="formation/app.html"><img src="formation/classe.jpg" alt=""><div><b>Journée de formation</b><span>Dimanche 31 janvier, de 9 h à 14 h</span></div></a></div>
+<div id="outils"><button class="b" id="inst">Installer sur mon téléphone</button><button class="b" id="part">Partager à l'équipe</button>
+<section id="aide" tabindex="-1" hidden><h2>Installer en 3 gestes</h2><ol id="ios" hidden><li>Ouvre cette page dans Safari.</li><li>Touche Partager, le carré avec une flèche vers le haut. Si tu ne le vois pas, touche d'abord les trois points « ••• ».</li><li>Descends et choisis « Sur l'écran d'accueil », puis « Ajouter ».</li></ol><ol id="ordi" hidden><li>Ouvre cette page dans Chrome ou Edge.</li><li>Touche les trois points en haut à droite.</li><li>Dans Chrome : « Caster, enregistrer et partager ». Dans Edge : « Applications ». Puis choisis l'installation.</li></ol><ol id="and"><li>Ouvre cette page dans Chrome.</li><li>Touche les trois points en haut à droite.</li><li>Choisis « Ajouter à l'écran d'accueil », puis « Installer ».</li></ol></section></div></main>
+<script>const $=i=>document.getElementById(i),U='https://is.gd/SemaineEtudiant2027',M="Semaine de l'étudiant 2027 : cérémonie, soirée et formation";
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)){$('ios').hidden=false;$('and').hidden=true;$('inst').textContent='Installer sur mon iPhone'}
+else if(!/Android/.test(navigator.userAgent)){$('inst').textContent='Installer sur mon ordinateur';$('and').hidden=true;$('ordi').hidden=false}
+let e,f;addEventListener('beforeinstallprompt',x=>{x.preventDefault();e=x});
+addEventListener('appinstalled',()=>{$('inst').textContent="L'icône est installée";$('inst').disabled=true;$('aide').hidden=true});
+$('inst').onclick=async()=>{if(e){const x=e;e=null;x.prompt();await x.userChoice;return}$('aide').hidden=false;$('aide').scrollIntoView({behavior:'smooth'});$('aide').focus({preventScroll:true})};
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('outils').hidden=true;
+fetch('affiche.jpg').then(r=>r.blob()).then(b=>f=new File([b],'semaine-etudiant.jpg',{type:'image/jpeg'})).catch(()=>{});
+$('part').onclick=()=>{const t=M+' '+U,a=f&&{files:[f],text:t};if(a&&navigator.canShare&&navigator.canShare(a))navigator.share(a).catch(()=>{});else if(navigator.share)navigator.share({title:M,text:M,url:U}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};</script></body></html>
