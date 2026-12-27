@@ -366,9 +366,9 @@ teams(ts,gs){
  <section><h3>À faire</h3>${a.filter(t=>!t.done).map(t=>row(t,gs)).join('')||'<p>Tout est fait. Bravo !</p>'}<div class="chips">${admin?'<button class="b go" data-new="1">Ajouter une tâche</button>':''}<button class="b" data-wa="1">Copier pour WhatsApp</button></div></section>${a.some(t=>t.done)?`<section><h3>Déjà fait</h3>${a.filter(t=>t.done).map(t=>row(t,gs)).join('')}</section>`:''}`},
 prog(){const p=S['h/f-prog']||PROG;return`${ban('Programme','Dimanche 31 janvier 2027')}<section class="avenir"><b>De 9 h à 14 h</b><p>À l'UAM. Les salles et l'horaire de chaque atelier sont à venir.</p></section><section class="prog">${steps(p,admin?i=>ed=='h/'+i?`<div class="edit"><input id="e2" type="time" value="${esc(p[i][0])}" aria-label="Heure"><input id="e1" value="${esc(p[i][1])}" aria-label="Moment"><input id="e3" value="${esc(p[i][2])}" aria-label="Détail"><button class="b go" data-sh="${i}">Enregistrer</button><button class="b" data-dh="${i}">Supprimer</button></div>`:`<button class="lk" data-ed="h/${i}">Modifier</button>`:0)}${admin?'<div class="chips"><button class="b" data-nh="1">Ajouter un moment</button></div>':''}</section>`},
 fait(ts,gs){const a=ts.filter(t=>t.done).sort((x,y)=>(y.at||'').localeCompare(x.at||''));return`${ban('Déjà fait',cnt(ts)+' tâches')}<section>${bar(ts)}${a.map(t=>row(t,gs,1)).join('')}</section>`}};
-function draw(){const a=document.activeElement;if($('main').contains(a)&&a.matches('input:not([type=checkbox])')&&!draw.force){pend=true;return}const gar=draw.force?[]:[...document.querySelectorAll('.fo input')].map(x=>[x.id,x.value]);pend=false;draw.force=false;const f=a?.id&&$('main').contains(a)?a.id:'';
+function draw(){const a=document.activeElement,E=ed&&$('main').querySelector('.edit');if(!draw.force&&(E||$('main').contains(a)&&a.matches('input:not([type=checkbox])'))){pend=true;return}const gv=E&&draw.ed==ed?[...E.querySelectorAll('input')].map(i=>[i.id,i.value,i.checked]):[];draw.ed=ed;const gar=draw.force?[]:[...document.querySelectorAll('.fo input')].map(x=>[x.id,x.value]);pend=false;draw.force=false;const f=a?.id&&$('main').contains(a)?a.id:'';
  $('adm').hidden=!admin;$('nav').innerHTML=[['home','Activités'],['todo','À faire'],['prog','Programme'],['fait','Déjà fait']].map(([k,n])=>`<button data-v="${k}" aria-current="${k==view||k=='home'&&view=='teams'}">${ic(k=='todo'?'coord':k)}${n}</button>`).join('');
- $('main').innerHTML=V[view](T(),G());if(document.querySelector('.fo'))for(const[i,v]of gar)if($(i))$(i).value=v;if(f)$(f)?.focus()}
+ $('main').innerHTML=V[view](T(),G());if(document.querySelector('.fo'))for(const[i,v]of gar)if($(i))$(i).value=v;gv.forEach(([i,v,c])=>{const x=$(i);if(x){x.value=v;x.checked=c}});if(f)$(f)?.focus()}
 const go=()=>{draw.force=true;draw()};
 const top0=()=>{go();scrollTo(0,innerWidth>860?0:$('main').offsetTop-40)};
 const val=i=>$(i).value.trim(),save=o=>{ed='';draw.force=true;put(o)};
@@ -382,7 +382,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(D.v){view=D.v;team='';ed='';return top0()}
  if(D.team!==undefined){view='teams';team=D.team;ed='';return top0()}
  if(D.ed){ed=ed==D.ed?'':D.ed;go();return $('e1')?.focus()}
- if(D.c)return put({['c/'+D.c]:Math.max(0,(+S['c/'+D.c]||0)+ +D.by)});
+ if(D.c)return draw.force=true,put({['c/'+D.c]:Math.max(0,(+S['c/'+D.c]||0)+ +D.by)});
  if(D.sn)return save({['n/'+D.sn]:val('e1')});
  if(D.sf){const f=['e1','e2','e3'].map(val);if(!f[0]&&!f[1])return say('Écris au moins le prénom ou le nom.');const l=FO(team).slice();l[+D.sf]=f;return save({[fk(team)]:l})}
  if(D.df){if(b.textContent=='Supprimer'){b.textContent='Toucher encore pour supprimer';return}return save({[fk(team)]:FO(team).filter((_,i)=>i!=D.df)})}
