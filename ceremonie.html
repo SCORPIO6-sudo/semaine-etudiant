@@ -1,26 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#55281d">
-<title>Cérémonie d'ouverture et soirée de lancement</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-512.png"><link rel="apple-touch-icon" href="icone-512.png">
-<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;font:600 17px system-ui,sans-serif;color:#55281d;text-align:center;padding:20px}img{width:150px}button{border:0;border-radius:30px;background:#55281d;color:#fff;font:700 17px system-ui;min-height:54px;padding:0 30px}[hidden]{display:none}</style></head>
-<body><img src="icone-512.png" alt="Semaine de l'étudiant"><p id="m" role="status">Ouverture de l'application…</p><button id="b" hidden>Réessayer</button>
-<script src="admin.js"></script>
-<script>(()=>{const X="https://script.google.com/macros/s/AKfycbzEkhRsJsvBcj_tQtQCGmIhMChVnF4ky7Ukv1HTkSMXJp47N3-j0h1euLHakoPCDwfKIQ/exec",K='page-ceremonie',o={credentials:'omit'};
-const C='cle-admin',h0=/^#cle=([0-9a-f]{32})$/.exec(location.hash);
-const js=r=>r.json().then(j=>{if(j.erreur){refus(j.erreur);throw Error(j.erreur)}return j.r});
-// Même forme que google.script.run, sans compte Google.
-const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>fetch(X,{...o,method:'POST',body:JSON.stringify({f:n,a,e:'659b7a2202cd20f4',k:st(C)||undefined})}).then(js).then(ok,ko);return{withSuccessHandler:h=>run(h,ko),withFailureHandler:h=>run(ok,h),lire:f('lire'),ecrire:f('ecrire')}};
-window.google={script:{run:run()}};
-const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
-// Ancien lien administrateur : il n'ouvre plus rien, on nettoie l'adresse.
-if(h0){history.replaceState(null,'',location.pathname)}
-const charge=()=>fetch(X+'?api=page&e=659b7a2202cd20f4',o).then(js).then(h=>{st(K,h);return h});
-// Bouton administrateur : mail, code secret, puis numéro reçu par mail (admin.js).
-const admin=e=>{if(!e.target.closest?.('[data-adm]'))return;e.stopImmediatePropagation();accesAdmin()};
-// Retour au choix cérémonie / formation, ajouté ici pour ne pas modifier la page gardée dans la feuille Google.
-const CSS='<style>.chg{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:inherit;text-underline-offset:4px}#entree .chg{justify-content:center;max-width:440px;min-height:36px}.stick .chg{margin-left:4px}@media(max-width:860px){nav button{min-height:50px!important}nav button svg{width:21px;height:21px}}</style>',L='<a class="chg" href="app.html">Changer d\'équipe</a>';
-// Ne pas redessiner pendant une modification : cela effaçait ce qu'on tapait (déjà corrigé dans index.html, sans effet si la feuille est à jour).
-const FIX=[["const a=document.activeElement;if($('main').contains(a)&&a.matches('input:not([type=checkbox])')&&!draw.force){pend=true;return}pend=false;draw.force=false;", "const a=document.activeElement,E=ed&&$('main').querySelector('.edit');if(!draw.force&&(E||$('main').contains(a)&&a.matches('input:not([type=checkbox])'))){pend=true;return}const gv=E&&draw.ed==ed?[...E.querySelectorAll('input')].map(i=>[i.id,i.value,i.checked]):[];draw.ed=ed;pend=false;draw.force=false;"], ["G());if(f)$(f)?.focus()}", "G());gv.forEach(([i,v,c])=>{const x=$(i);if(x){x.value=v;x.checked=c}});if(f)$(f)?.focus()}"], ["if(D.c)return put(", "if(D.c)return draw.force=true,put("]];
-const montre=h=>{for(const[a,b]of FIX)h=h.replace(a,()=>b);h=h.replace('>Accès administratrice<','>Accès administrateur<').replace('</head>',()=>CSS+'</head>').replace(/(<button id="entrer">[^<]*<\/button>)/,(m)=>m+L).replace('<nav id="nav">',()=>L+'<nav id="nav">');document.open();document.write(h);document.close();document.addEventListener('click',admin,true)};
-const go=()=>{const c=st(K);if(c){charge().catch(()=>{});montre(c);return}const m=document.getElementById('m'),b=document.getElementById('b');b.hidden=true;m.textContent="Ouverture de l'application…";charge().then(montre,()=>{m.textContent='La connexion est difficile.';b.hidden=false;b.onclick=go})};
-// Attendre la fin du chargement : avant, document.open() est ignoré et la page s'ajoute sous l'écran d'attente.
-addEventListener('load',()=>setTimeout(go))})()</script></body></html>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Semaine de l'étudiant 2027</title>
+<meta property="og:title" content="Semaine de l'étudiant 2027"><meta property="og:url" content="https://equipe-semaine-etudiant.netlify.app/ceremonie.html"><meta property="og:image" content="https://equipe-semaine-etudiant.netlify.app/apercu-ceremonie.jpg">
+<script>location.replace("https://equipe-semaine-etudiant.netlify.app/ceremonie.html"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=https://equipe-semaine-etudiant.netlify.app/ceremonie.html"></noscript></head>
+<body style="font:18px system-ui;padding:32px;color:#55281d"><p>L'application a changé d'adresse.</p><p><a href="https://equipe-semaine-etudiant.netlify.app/ceremonie.html" style="color:#0b5c86">Ouvrir la Semaine de l'étudiant 2027</a></p></body></html>
