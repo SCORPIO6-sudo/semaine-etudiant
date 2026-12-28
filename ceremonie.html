@@ -8,12 +8,12 @@
 const C='cle-admin',h0=/^#cle=([0-9a-f]{32})$/.exec(location.hash);
 const js=r=>r.json().then(j=>{if(j.erreur){refus(j.erreur);throw Error(j.erreur)}return j.r});
 // Même forme que google.script.run, sans compte Google.
-const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>fetch(X,{...o,method:'POST',body:JSON.stringify({f:n,a,k:st(C)||undefined})}).then(js).then(ok,ko);return{withSuccessHandler:h=>run(h,ko),withFailureHandler:h=>run(ok,h),lire:f('lire'),ecrire:f('ecrire')}};
+const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>fetch(X,{...o,method:'POST',body:JSON.stringify({f:n,a,e:'659b7a2202cd20f4',k:st(C)||undefined})}).then(js).then(ok,ko);return{withSuccessHandler:h=>run(h,ko),withFailureHandler:h=>run(ok,h),lire:f('lire'),ecrire:f('ecrire')}};
 window.google={script:{run:run()}};
 const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 // Lien administrateur : la clé est gardée sur l'appareil et retirée de l'adresse.
 if(h0){st(C,h0[1]);history.replaceState(null,'',location.pathname)}
-const charge=()=>fetch(X+'?api=page',o).then(js).then(h=>{st(K,h);return h});
+const charge=()=>fetch(X+'?api=page&e=659b7a2202cd20f4',o).then(js).then(h=>{st(K,h);return h});
 // Bouton administrateur : on tape le code secret (admin.js).
 const admin=e=>{if(!e.target.closest?.('[data-adm]'))return;e.stopImmediatePropagation();accesAdmin()};
 // Retour au choix cérémonie / formation, ajouté ici pour ne pas modifier la page gardée dans la feuille Google.
