@@ -310,7 +310,7 @@ aside nav [aria-current=true]{background:var(--dark)}.b.go,.chip.lead{background
 <script>/* Liaison avec la feuille Google, sans compte. La clé administrateur reste sur l'appareil. */
 const X="https://script.google.com/macros/s/AKfycbzEkhRsJsvBcj_tQtQCGmIhMChVnF4ky7Ukv1HTkSMXJp47N3-j0h1euLHakoPCDwfKIQ/exec",C='cle-admin';
 const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
-{const m=/^#cle=([0-9a-f]{32})$/.exec(location.hash);if(m){mem(C,m[1]);history.replaceState(null,'',location.pathname)}}
+{const m=/^#cle=([0-9a-f]{32})$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname)}}
 const poste=o=>fetch(X,{credentials:'omit',method:'POST',body:JSON.stringify({...o,e:'659b7a2202cd20f4'})}).then(r=>r.json()).then(j=>{if(j.erreur){refus(j.erreur);throw Error(j.erreur)}return j.r});
 const run=(ok=()=>{},ko=()=>{})=>{const f=n=>a=>poste({f:n,a,k:mem(C)||undefined}).then(ok,ko);return{withSuccessHandler:x=>run(x,ko),withFailureHandler:x=>run(ok,x),lire:f('lire'),ecrire:f('ecrire')}};
 if(!/^(localhost|127\.)/.test(location.hostname)||/vrai/.test(location.search))window.google={script:{run:run()}};

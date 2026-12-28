@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex"><meta name="theme-color" content="#55281d">
 <meta property="og:title" content="Semaine de l'étudiant 2027"><meta property="og:description" content="Cérémonie, soirée et formation : touche ici et choisis ton équipe."><meta property="og:type" content="website"><meta property="og:url" content="https://scorpio6-sudo.github.io/semaine-etudiant/"><meta property="og:image" content="https://scorpio6-sudo.github.io/semaine-etudiant/apercu-semaine.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-512.png"><link rel="apple-touch-icon" href="icone-512.png"><meta name="apple-mobile-web-app-title" content="Semaine UAM">
-<script>/* Lien administrateur : la clé est gardée sur l'appareil et retirée de l'adresse. */{const m=/^#cle=([0-9a-f]{32})$/.exec(location.hash);if(m){try{localStorage.setItem('cle-admin',m[1])}catch{}history.replaceState(null,'',location.pathname)}}</script>
+<script>/* Ancien lien administrateur : il n'ouvre plus rien, on nettoie l'adresse. */if(/^#cle=/.test(location.hash))history.replaceState(null,'',location.pathname)</script>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;color:#55281d;background:#fff;font:500 16px/1.45 Montserrat,system-ui,sans-serif;display:grid;align-content:center;justify-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
 main{width:100%;max-width:980px;display:grid;gap:18px}header{display:flex;gap:16px;align-items:center}header img{width:92px;height:auto}h1{margin:0;font-weight:800;font-size:clamp(24px,4.4vw,42px);line-height:1.08}h1 span{color:#0777a5}
@@ -26,7 +26,7 @@ main{width:100%;max-width:980px;display:grid;gap:18px}header{display:flex;gap:16
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)){$('ios').hidden=false;$('and').hidden=true;$('inst').textContent='Installer sur mon iPhone'}
 else if(!/Android/.test(navigator.userAgent)){$('inst').textContent='Installer sur mon ordinateur';$('and').hidden=true;$('ordi').hidden=false}
 let e,f;addEventListener('beforeinstallprompt',x=>{x.preventDefault();e=x});
-try{if(localStorage.getItem('cle-admin')){$('adm').textContent='Mode administrateur';$('adm').disabled=true;$('cand').hidden=false}}catch{}
+try{if(localStorage.getItem('cle-admin')){$('adm').textContent='Mode administrateur';$('adm').disabled=true;$('cand').hidden=false;accesOk().then(v=>{if(v===false){$('adm').textContent='Accès administrateur';$('adm').disabled=false;$('cand').hidden=true}})}}catch{}
 $('adm').onclick=accesAdmin;
 addEventListener('appinstalled',()=>{$('inst').textContent="L'icône est installée";$('inst').disabled=true;$('aide').hidden=true});
 $('inst').onclick=async()=>{if(e){const x=e;e=null;x.prompt();await x.userChoice;return}$('aide').hidden=false;$('aide').scrollIntoView({behavior:'smooth'});$('aide').focus({preventScroll:true})};
