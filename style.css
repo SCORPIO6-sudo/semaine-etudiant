@@ -210,3 +210,6 @@ nav a{white-space:nowrap}@media(max-width:899px){nav a{font-size:clamp(9.5px,2.6
 @media(max-width:899px){.mot{font-size:clamp(18px,5.4vw,23px)}.papier{height:calc(186px + env(safe-area-inset-bottom))}}
 .duo img[src="universite.jpg"]{height:auto;aspect-ratio:886/680;object-position:50% 50%}
 .ca img[src="stands.jpg"]{object-position:50% 0}.fim>img[src="stands-fiche.jpg"]{object-position:50% 88%}@media(min-width:900px){.fim>img[src="stands-fiche.jpg"]{object-position:50% 56%}}
+/* L'étiquette de l'hébergeur (offre gratuite) reste visible : le menu se place juste au-dessus. */
+@media(max-width:899px){body:has(#nl-badge-frame){nav{bottom:68px}main{padding-bottom:176px}#msg{bottom:156px}.formation,.gala{margin-bottom:-176px;padding-bottom:186px}.papier{height:236px}.fresque{height:calc(100% - var(--f) - 200px)}.une{min-height:620px}}}
+@media(max-width:899px) and (max-height:700px){body:has(#nl-badge-frame){.papier{height:214px}.fresque{height:calc(100% - var(--f) - 178px)}}}
