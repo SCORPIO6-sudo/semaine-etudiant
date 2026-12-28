@@ -137,16 +137,16 @@ main{padding-bottom:90px}.page{padding-top:44px}.jours{top:96px}
 .fim>img{object-position:50% 14%}
 
 /* Page du gala */
-.gala{--or:#edc587;background:#1b0e09;color:#fff;max-width:none;overflow:hidden;margin-bottom:calc(-120px - env(safe-area-inset-bottom));padding-bottom:calc(130px + env(safe-area-inset-bottom))}
+.gala{--or:#e9c16f;background:#0a0908;color:#fff;max-width:none;overflow:hidden;margin-bottom:calc(-120px - env(safe-area-inset-bottom));padding-bottom:calc(130px + env(safe-area-inset-bottom))}
 .gh{position:relative;isolation:isolate;height:720px;text-align:center;padding:calc(134px + env(safe-area-inset-top)) 20px 0}
 .gh>img{position:absolute;z-index:-2;inset:120px 0 auto;width:100%;height:500px;object-fit:cover;object-position:50% 45%;-webkit-mask:linear-gradient(#0000,#000 34%,#000 62%,#0000);mask:linear-gradient(#0000,#000 34%,#000 62%,#0000)}
-.gc{position:absolute;z-index:-1;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);font-size:min(47vw,560px);font-weight:800;line-height:1;letter-spacing:-.05em;color:#0000;-webkit-text-stroke:1.2px #edc58780}
-.gala h1{font-size:min(11.4vw,84px);font-weight:800;line-height:1;color:var(--or);text-shadow:0 2px 26px #1b0e09}
-.gd{position:absolute;left:0;right:0;bottom:22px;display:grid;justify-items:center;gap:8px}.gd span{background:var(--or);color:#2b160d;font-weight:700;border-radius:20px;padding:7px 18px}.gd b{font-size:min(17vw,120px);font-weight:500;line-height:1;letter-spacing:-.055em;color:var(--or);text-shadow:0 2px 30px #1b0e09}.gd em{font-style:normal;font-size:19px;font-weight:700}
-.gs{padding:26px 24px 0;max-width:620px;margin:auto}.gala h2{font-size:27px;font-weight:800;color:var(--or)}.gs ul{margin-top:12px}.gs li{padding:14px 0;font-size:18px;font-weight:600;line-height:1.35}.gs li+li{border-top:1px solid #edc58733}
-.gt{margin:34px 16px 0;border-radius:28px;overflow:hidden;background:var(--brun)}.gt img{display:block;width:100%;height:380px;object-fit:cover;object-position:50% 34%}.gt div{padding:22px 22px 26px}.gt p{margin-top:8px;font-size:17px}
+.gc{position:absolute;z-index:-1;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);font-size:min(47vw,560px);font-weight:800;line-height:1;letter-spacing:-.05em;color:#0000;-webkit-text-stroke:1.2px #e9c16f80}
+.gala h1{font-size:min(11.4vw,84px);font-weight:800;line-height:1;color:var(--or);text-shadow:0 2px 26px #0a0908}
+.gd{position:absolute;left:0;right:0;bottom:22px;display:grid;justify-items:center;gap:8px}.gd span{background:var(--or);color:#17140f;font-weight:700;border-radius:20px;padding:7px 18px}.gd b{font-size:min(17vw,120px);font-weight:500;line-height:1;letter-spacing:-.055em;color:var(--or);text-shadow:0 2px 30px #0a0908}.gd em{font-style:normal;font-size:19px;font-weight:700}
+.gs{padding:26px 24px 0;max-width:620px;margin:auto}.gala h2{font-size:27px;font-weight:800;color:var(--or)}.gs ul{margin-top:12px}.gs li{padding:14px 0;font-size:18px;font-weight:600;line-height:1.35}.gs li+li{border-top:1px solid #e9c16f33}
+.gt{margin:34px 16px 0;border-radius:28px;overflow:hidden;background:#17140f}.gt img{display:block;width:100%;height:380px;object-fit:cover;object-position:50% 34%}.gt div{padding:22px 22px 26px}.gt p{margin-top:8px;font-size:17px}
 @media(min-width:900px){.gala{padding-bottom:70px;margin-bottom:-90px;display:grid;grid-template-columns:1fr 1fr;column-gap:50px;padding-inline:clamp(28px,5vw,72px)}.gh{grid-column:1/-1;height:760px;margin-inline:calc(-1*clamp(28px,5vw,72px));padding-top:200px}.gh>img{height:640px;inset:60px 0 auto}.gc{font-size:min(34vw,520px);top:20px}.gh .rond{left:clamp(28px,5vw,72px);top:28px}.gs{margin:0;max-width:none;padding:60px 0 0}.gt{margin:60px 0 0}}
-.ge{margin:34px 16px 0;border-radius:28px;overflow:hidden;position:relative}.ge img{display:block;width:100%;aspect-ratio:1/1.13;object-fit:cover;object-position:50% 25%}.ge figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(#1b0e0900,#1b0e09e6);font-size:22px;font-weight:800;color:var(--or)}
+.ge{margin:34px 16px 0;border-radius:28px;overflow:hidden;position:relative}.ge img{display:block;width:100%;aspect-ratio:1/1.13;object-fit:cover;object-position:50% 25%}.ge figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 20px;background:linear-gradient(#0a090800,#0a0908e6);font-size:22px;font-weight:800;color:var(--or)}
 @media(min-width:900px){.ge{margin:60px 0 0;grid-column:1}.gt{grid-column:2}.gs{grid-column:1/-1}.gs ul{columns:2;column-gap:50px}.gs li{break-inside:avoid}.gt{display:grid;grid-template-rows:1fr auto}.gt img{height:100%;min-height:380px}}
 .fim>img[src="img/cinema.webp"]{object-position:50% 82%}.fim>img[src="img/gala-sport.webp"]{object-position:50% 100%}
 .choix{margin-top:22px;grid-template-columns:1fr 1fr!important}
@@ -175,7 +175,7 @@ main{padding-bottom:90px}.page{padding-top:44px}.jours{top:96px}
 .soc{background:#fff;color:var(--brun);border-radius:28px;margin:34px 16px 0;padding:6px 20px 26px}.soc h2,.gala .soc h2{font-size:23px;font-weight:800;color:var(--brun);margin:28px 0 12px}
 @media(min-width:900px){.soc{grid-column:1/-1;margin:50px 0 0;padding:20px 40px 40px}.soc>*{max-width:720px}}
 /* Tickets du gala */
-.gt .b{margin-top:18px;background:var(--or);color:#2b160d}
+.gt .b{margin-top:18px;background:var(--or);color:#17140f}
 nav a{white-space:nowrap}@media(max-width:899px){nav a{font-size:clamp(9.5px,2.65vw,12.5px)}}
 
 /* Entrée : ciel de papier, fresque découpée, papier déchiré, billet */
