@@ -202,3 +202,6 @@ nav a{white-space:nowrap}@media(max-width:899px){nav a{font-size:clamp(9.5px,2.6
 .rond{box-shadow:0 2px 12px #063a5640}
 .fim>img[src="img/ill-matchs.webp"]{object-position:50% 100%}.fim>img[src="img/ill-soiree.webp"]{object-position:50% 100%}.fim>img[src="img/ill-finales.webp"]{object-position:50% 72%}
 .ca img[src="img/ill-matchs.webp"],.vi img[src="img/ill-matchs.webp"]{object-position:50% 88%}.ca img[src="img/ill-soiree.webp"],.vi img[src="img/ill-soiree.webp"]{object-position:50% 78%}
+/* Formation : date et lieux lisibles sur l'illustration. */
+.formation .haut::after{content:"";position:absolute;inset:auto 0 0;height:250px;background:linear-gradient(#0a245000,#0a2450e6 45%,#0a2450);pointer-events:none;z-index:1}
+.formation .haut .qd{z-index:2}
