@@ -198,3 +198,7 @@ nav a{white-space:nowrap}@media(max-width:899px){nav a{font-size:clamp(9.5px,2.6
 .chro span{font-size:clamp(17px,4.6vw,22px);font-weight:700;line-height:1.25;text-wrap:balance}.chro small{display:block;font-size:15px;font-weight:500;margin-top:4px;color:#3f6072}
 .chro .su{background:var(--bleu);color:#fff;border-radius:28px;margin:12px -8px;padding:20px 8px}
 .chro .su b{-webkit-text-stroke:0}.chro .su span{font-size:clamp(20px,5.6vw,28px);font-weight:800}.chro .su small{color:#dff2fb;font-size:16px}
+/* Illustrations de la Semaine : cadrage sur les personnages. */
+.rond{box-shadow:0 2px 12px #063a5640}
+.fim>img[src="img/ill-matchs.webp"]{object-position:50% 100%}.fim>img[src="img/ill-soiree.webp"]{object-position:50% 100%}.fim>img[src="img/ill-finales.webp"]{object-position:50% 72%}
+.ca img[src="img/ill-matchs.webp"],.vi img[src="img/ill-matchs.webp"]{object-position:50% 88%}.ca img[src="img/ill-soiree.webp"],.vi img[src="img/ill-soiree.webp"]{object-position:50% 78%}
